@@ -17,7 +17,7 @@ This GitLab instance has been carrying production traffic for three years — se
 
 This series is the record of moving that instance from GitLab 17.4.2 to 19.2.4 — eight mandatory version stops, one CVSS 9.4 vulnerability that forced the timeline, and no test environment to rehearse any of it in advance. Every entry follows roughly the same shape: what the actual risk was, what got checked before anything ran, and what happened when the plan met the real system.
 
-Below is every entry, in the order things actually happened. The series is still in progress — new stations get added here as they complete.
+Below is every entry, in the order things actually happened. The series is complete — seventeen parts from the first CVSS 9.4 alert to the closing retrospective.
 
 ## Part 1 — [The Plan: Upgrading a Live GitLab From 17.4.2 to 19.2.4 With Zero Test Environments](https://jason-chen-0604.medium.com/the-plan-upgrading-a-live-gitlab-from-17-4-2-to-19-2-4-with-zero-test-environments-92bbdbcb0119)
 
@@ -51,31 +51,41 @@ Zero surprises from GitLab itself. Four separate ones from sudo, shell escaping,
 
 The single riskiest step in the whole plan: swapping the database engine underneath a live instance. One full day of rehearsal turned a 30-minute official estimate into six minutes of real downtime.
 
-## Station 5–6: The Migration That Fixed Itself — coming soon
+## Part 9 — [Station 5–6: The Migration That Fixed Itself](https://jason-chen-0604.medium.com/station-5-6-the-migration-that-fixed-itself-e2fc743f5d33)
 
-A migration flagged to fail before it even ran. The official advice: don’t fix it, just keep upgrading — and find out two stations later whether that was actually true.
+A migration flagged to fail before it even ran. The official advice: don’t fix it, just keep upgrading — and verifying exactly how that turned out to be true.
 
-## Station 6: The Bug GitLab Hasn’t Fixed Yet — coming soon
+## Part 10 — [Station 6: The Bug GitLab Hasn’t Fixed Yet](https://jason-chen-0604.medium.com/station-6-the-bug-gitlab-hasnt-fixed-yet-68f7eebe75b8)
 
-An intermittent 500 pointing at a column that vanished. Except it hadn’t vanished — it had just been renamed three versions earlier.
+An intermittent 500 pointing at a column that vanished. Except it hadn’t vanished — it had just been renamed three versions earlier, and the real cause traced back to a GitLab bug that’s still open today.
 
-## Tuning the Parallelism Knob (Stations 5–8) — coming soon
+## Part 11 — [Tuning the Parallelism Knob](https://jason-chen-0604.medium.com/tuning-the-parallelism-knob-3bcab19331ec)
 
 A database setting that isn’t even in the official API sped up mid-size migrations noticeably. A 320,000-row table didn’t care.
 
-## Station 7–8: The Backup That Looked Broken — coming soon
+## Part 12 — [Station 7–8: The Backup That Looked Broken](https://jason-chen-0604.medium.com/station-7-8-the-backup-that-looked-broken-2772b46c0902)
 
-A backup file a third the size it should have been. The process behind it never actually stopped.
+A backup file appeared on disk at a third of its usual size. The obvious read was failure. The actual answer was: it just wasn’t done writing yet.
 
-## Stations 9–11 — coming soon
+## Part 13 — [Reaching 19.2.4: The Milestone](https://jason-chen-0604.medium.com/reaching-19-2-4-the-milestone-3d42472d4142)
 
-The database engine’s second act, and the fix Registry has been waiting for since early in this series.
+Ten mandatory stations after a CVSS 9.4 vulnerability announcement, the version number that started this whole series is finally the version actually running.
 
-## Discipline, Not Luck — coming soon
+## Part 14 — [Two Thousand Stalled Jobs](https://jason-chen-0604.medium.com/two-thousand-stalled-jobs-c0966dc466cc)
 
-What eleven stations end to end actually taught, once the adrenaline wore off.
+Ten stations into this upgrade, an unrelated number showed up in the admin panel: over 2,800 dead jobs, the oldest one six months old.
 
-More entries will be added to this list as they’re published — check back, or follow along for updates.
+## Part 15 — [Station 11, Part 1: Three Blockers a Dry-Run Almost Missed](https://jason-chen-0604.medium.com/station-11-part-1-three-blockers-a-dry-run-almost-missed-398332ee18c9)
+
+The plan said “just swap the image, keep the environment variables.” A dry-run found three separate reasons that assumption was wrong, stacked one on top of the next.
+
+## Part 16 — [Station 11, Part 2: 202, Not 400 — The Image That Wouldn’t Die, Finally Does](https://jason-chen-0604.medium.com/station-11-part-2-202-not-400-the-image-that-wouldnt-die-finally-does-6ad70e363cb8)
+
+58,818 failed requests, back in August. One API call, one month later, that finally returns what it was always supposed to.
+
+## Part 17 — [Discipline, Not Luck](https://jason-chen-0604.medium.com/discipline-not-luck-6cc52f7e6514)
+
+Sixteen posts, eleven stations, two CVEs, one long-standing bug — all closed. Looking back, one habit shows up in almost every single entry. This is the final entry in the series.
 
 - GitHub: [jasonChen0604](https://github.com/jasonChen0604)
 
