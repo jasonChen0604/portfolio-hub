@@ -16,6 +16,14 @@ export const SERIES_LIST: SeriesInfo[] = [
 			"https://miro.medium.com/v2/resize:fit:1400/1*bEjitWGES2_llzaYGCA5KA.png",
 	},
 	{
+		name: "k3s-day2",
+		title: "Running Production Solo — k3s Day 2",
+		description:
+			"What happens after the cluster is “done”: incidents, hardening by scar tissue, and the long tail of operations.",
+		coverImageUrl:
+			"https://miro.medium.com/v2/resize:fit:1400/1*iE6GoJ0d7y9Ij_RXSFhRjg.png",
+	},
+	{
 		name: "built-with-claude-code",
 		title: "Built With Claude Code",
 		description:
