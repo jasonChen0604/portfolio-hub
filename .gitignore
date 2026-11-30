@@ -11,3 +11,4 @@ CLAUDE.md
 .firebaserc
 .firebase/
 claude-design.html
+.claude/*.local.md

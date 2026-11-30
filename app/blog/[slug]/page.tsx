@@ -5,11 +5,16 @@ import { BlogPostBody } from "@/components/blog/BlogPostBody";
 import { getAllSlugs, getPostBySlug, getSeriesNav } from "@/lib/blog/posts";
 
 // 文章內文連結一律指向外部來源（Medium 原文、GitHub 等），一律開新分頁。
+const escapeAttr = (value: string) =>
+	value.replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 const renderer = new marked.Renderer();
 renderer.link = ({ href, title, tokens }) => {
 	const text = renderer.parser?.parseInline(tokens) ?? "";
-	const titleAttr = title ? ` title="${title}"` : "";
-	return `<a href="${href}"${titleAttr} target="_blank" rel="noopener noreferrer">${text}</a>`;
+	// 只放行這幾種協定，擋掉 javascript: / data: 等匯入內容夾帶的連結。
+	if (!/^(https?:|mailto:|\/|#)/i.test(href)) return text;
+	const titleAttr = title ? ` title="${escapeAttr(title)}"` : "";
+	return `<a href="${escapeAttr(href)}"${titleAttr} target="_blank" rel="noopener noreferrer">${text}</a>`;
 };
 
 export function generateStaticParams() {

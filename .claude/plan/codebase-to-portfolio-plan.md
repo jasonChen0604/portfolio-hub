@@ -94,7 +94,7 @@ frontmatter/檔名/放置位置的差異）。**執行第一步 Sonnet 必須先
 |---|---|---|
 | `~/` → `/Users/jason/` 展開 | batch-init、兩個 tech-profile | 改用可攜的 `$HOME` 處理 |
 | 身分資料（name "Jason Chen"、email、github `jasonChen0604`、linkedin、title、years_of_experience=8） | init-claude-md/config.json、generate-tech-profile-json | 全部移入 config：`profile.name/email/github/linkedin/title/years_of_experience` |
-| 隱私 blocklist（redacted、redacted 等真實客戶名） | 兩個 tech-profile skill | config `privacy_blocklist: []`，預設空陣列；SKILL.md 說明用途，example 給假名示範 |
+| 隱私 blocklist（真實客戶名） | 兩個 tech-profile skill | config `privacy_blocklist: []`，預設空陣列；SKILL.md 說明用途，example 給假名示範 |
 | 繁中為主輸出、`+08:00` 時區 | 全部 | config `languages: ["en"]`（可加 zh-TW 等）、`timezone` |
 | 預設掃描根目錄 `~/project` | scan-projects | config `scan_root`，或指令參數覆蓋 |
 | domain→tag 對照表、EN↔ZH 翻譯表 | 兩個 tech-profile skill | 保留為 skill 內建預設（是產品價值的一部分），config 允許 `custom_domains` 擴充 |
@@ -150,7 +150,7 @@ frontmatter/檔名/放置位置的差異）。**執行第一步 Sonnet 必須先
 5. 至少一個非 Claude 工具實測：把 `adapters/codex/`（或 copilot）裝進對應工具，跑
    `scan-projects` 確認指令可被理解執行（若本機無該工具，至少人工檢查 adapter 檔案格式
    與該工具文件一致）
-6. 全 repo grep 確認無 `jason`、真實 email、客戶名（redacted/redacted/…）等個人資訊殘留
+6. 全 repo grep 確認無 `jason`、真實 email、客戶名等個人資訊殘留
    （plugin.json 的 author 欄位除外——那是刻意署名）
 
 ## 不做的事（v1 範圍外）

@@ -169,12 +169,11 @@ After extracting fields, **derive a `display_name`** for each project:
 Two categories of names require sanitization:
 
 **Category 1 — Project code prefixes** (structural identifiers in `project_name`):
-- Patterns: `pa##`, `pt##`, `wp##`, `mm##`, `redacted-`, or any 2–3 letter prefix followed by 2 digits (e.g. `pa00`, `pt00`, `wp00`)
+- Patterns: `pa##`, `pt##`, `wp##`, `mm##`, or any 2–3 letter prefix followed by 2 digits (e.g. `pa00`)
 - Action: strip prefix, derive name from `one_line_description`
 
 **Category 2 — Client/brand/product names** (appear in `project_name` directly or as the display name after stripping suffixes):
-- Known sensitive names (non-exhaustive, apply judgment for any unfamiliar name):
-  `redacted`, `redacted`, `redacted`, `redacted`, `redacted`, `redacted`, `redacted`, `redacted`, `redacted` (as brand prefix), `redacted`, `redacted`, `redacted`
+- Known sensitive names (non-exhaustive, apply judgment for any unfamiliar name): listed in `.claude/privacy-blocklist.local.md`
 - Also applies when the **derived display name itself** still contains a brand/client name — re-derive from `one_line_description`
 - Action: replace with a purely functional description from `one_line_description`
 
@@ -183,9 +182,11 @@ Two categories of names require sanitization:
 2. Append role suffix: `-web` → `— Frontend`, `-server` → `— Backend`, `-nest-server` → `— Backend (NestJS)`, `-docker` → `— Docker / Infra`, `-ios` / `-android` → `— iOS App` / `— Android App`; or derive from `core_tech`
 3. If `one_line_description` also contains the client/brand name, paraphrase around the **function** not the brand
 
-**Final check before writing output:** scan every `display_name` for known brand/client tokens. If found, re-derive.
+**Final check before output:** scan every output field for the tokens in `.claude/privacy-blocklist.local.md`. If found, re-derive.
 
-- Assign each project a stable **`id`**: `SHA-256(relPath)[:12]` where `relPath` is the project folder path relative to `~/project/` (e.g. `"redacted/PA00_Lab_Space_and_Rack_Management/pa00-lab-space-and-rack-management-web"`). This keeps IDs opaque (no brand/client leak) and stable (path doesn't change unless project is moved). In case of collision (extremely rare), append `__N` suffix before re-hashing.
+**All output fields, not just `display_name`:** `description`, `summary`, `highlights`, resume `company` / `summary`, and `linkedin` text must not contain employer or client names, brand names, or internal project codes. Describe the organisation generically (e.g. "a technology manufacturing company"). Read the sensitive names from `.claude/privacy-blocklist.local.md` (gitignored; ask the user if it is missing) and grep every output file for them before finishing.
+
+- Assign each project a stable **`id`**: `SHA-256(relPath)[:12]` where `relPath` is the project folder path relative to `~/project/` (e.g. `"company/team/project"`). This keeps IDs opaque (no brand/client leak) and stable (path doesn't change unless project is moved). In case of collision (extremely rare), append `__N` suffix before re-hashing.
 - Use `display_name` as the `name` field in `projects[]`. Store the original `project_name` as `raw_name` for internal reference only (omit from output JSON).
 - In `domains[].skills[].projects[]`: store only the `id` strings — no other fields. Consumer looks up full data in `projects[]` by id.
 - In `product_groups[].projects[]`: store `{ id, role, status }` only — no `display_name` field.
@@ -193,21 +194,10 @@ Two categories of names require sanitization:
 Examples:
 | `project_name` | ❌ Unsafe draft | ✅ `display_name` (EN) |
 |---|---|---|
-| `pa00-lab-space-and-rack-management-web` | — | Lab Space & Rack Management — Frontend |
-| `pa00-lab-space-and-rack-management-nest-server` | — | Lab Space & Rack Management — Backend (NestJS) |
-| `pt00-ai-tcr-server` | — | AI Test Coverage Analysis — Backend |
-| `pa00-project-management-system-web` | — | Project Management System — Frontend |
-| `pa00-redacted-workplace-web` | redacted Workplace Portal — Frontend | Enterprise Employee Portal — Frontend |
-| `redacted-ios` | redacted Mall App — iOS | Shopping Mall Membership App — iOS |
-| `redacted-admin-web-ui` | redacted Education Platform — Admin | Online Tutoring Platform — Admin Panel |
-| `redacted_backend` | redacted E-commerce — Backend | Consumer E-commerce Platform — Backend |
-| `redacted-server` | redacted Medical Clinic — Backend | Medical Clinic Appointment System — Backend |
-| `redacted_resource_admin_frontend` | redacted Resource Platform — Admin | Construction Resource Management — Admin |
-| `redacted_visitor_web` | redacted Visitor Management — Frontend | Visitor & Wi-Fi Access Portal — Frontend |
-| `logbooks_ios` | redacted Diving — iOS App | Dive Log & Sync App — iOS |
-| `redacted-center-web` | AI Service Hub — Frontend | Enterprise AI Service Hub — Frontend |
-| `redacted-frontend` | redacted Innovation Platform — Frontend | University Industry-Academia Matching — Frontend |
-| `qu-bear` | redacted Learning App — Mobile | Children's Learning App — Mobile |
+| `pa00-lab-booking-web` | — | Lab Booking System — Frontend |
+| `pa00-lab-booking-nest-server` | — | Lab Booking System — Backend (NestJS) |
+| `acme-ios` | Acme Mall App — iOS | Shopping Mall Membership App — iOS |
+| `acme_clinic_server` | Acme Clinic — Backend | Medical Clinic Appointment System — Backend |
 | `gitlab-ci-template` | — | GitLab CI/CD Template Library |
 
 ### Step 3b: Group projects by product
@@ -423,5 +413,5 @@ Tags that belong to `cloud` (remove from `other`/`mobile`/`ai_llm` if present):
 - `tag_index` must be sorted by `project_count` descending
 - `projects` array sorted by: status priority (Production first) then alphabetically by name
 - `domains` array ordered per the domain IDs table above (frontend → backend → ai_llm → database → devops → cloud → mobile → tools → languages → other)
-- **Privacy**: `display_name` must describe only system function — never a client, company, or brand name. This applies to ALL projects, not just those with `pa##`/`pt##` codes. Known sensitive names include: `redacted`, `redacted`, `redacted`, `redacted`, `redacted`, `redacted`, `redacted`, `redacted`, `redacted` (as brand), `redacted`, `redacted`, `redacted`. After deriving every display name, scan it for these tokens and re-derive from `one_line_description` if any are found. This rule applies everywhere in the JSON output including `projects[]`, `domains[].skills[].projects[]`, `product_groups[]`, and `linkedin.experience_highlights`.
+- **Privacy**: no output field may name a client, company, brand, or internal project code. This applies to ALL projects. Known sensitive names are listed in `.claude/privacy-blocklist.local.md`.
 - **Grouping**: `product_groups` is additive — individual projects still appear in `projects[]`. `product_groups` gives the consumer a product-level view for portfolio/resume rendering.
