@@ -160,7 +160,9 @@ export function ExperienceClient({
 									py: 1,
 								}}
 							>
-								{cert.name} · {cert.issuer} · {cert.date}
+								{[cert.name, cert.issuer, cert.date]
+									.filter(Boolean)
+									.join(" · ")}
 							</Box>
 						))}
 					</Box>
