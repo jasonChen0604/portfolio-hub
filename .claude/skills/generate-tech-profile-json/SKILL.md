@@ -414,6 +414,8 @@ Tags that belong to `cloud` (remove from `other`/`mobile`/`ai_llm` if present):
 
 ## Status Translation
 
+A project whose CLAUDE.md says "In Progress" is normally already live and only gets small features or maintenance. Output it as `Production` / `正式上線` unless the user says it has not launched.
+
 | EN | ZH | badge |
 |----|----|-------|
 | Production | 正式上線 | [P] |
@@ -429,7 +431,7 @@ Tags that belong to `cloud` (remove from `other`/`mobile`/`ai_llm` if present):
 - Write project files in parallel batches; write index files after all projects are done
 - Skip malformed CLAUDE.md files, log warning, continue
 - EN file: translate all Chinese description/summary text into natural English
-- ZH file: use `one_line_description` as-is; translate domain/status labels using tables above
+- ZH file: `name` and `description` must be Traditional Chinese — translate when `one_line_description` is English, never copy the EN text; otherwise use `one_line_description` as-is; translate domain/status labels using tables above
 - `featured: true` projects are marked with `"featured": true` in the JSON — do NOT add ⭐ emoji inside JSON strings
 - Always overwrite index files (domains, tag-index, product-groups, meta) on each run; project files are only rewritten when changed
 - The old `tech-profile-en.json` / `tech-profile-zh.json` monolith files are superseded by `tech-profile/` — do not generate them
