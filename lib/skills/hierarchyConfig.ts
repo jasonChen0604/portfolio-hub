@@ -315,6 +315,8 @@ export const categoryConfigs: CategoryConfig[] = [
 			"Firestore",
 			"Firebase FCM",
 			"Firebase Hosting",
+			"Cloud Functions",
+			"Cloud Run",
 		],
 	},
 	{
@@ -433,11 +435,18 @@ export const categoryConfigs: CategoryConfig[] = [
 		skills: ["Jenkins", "GitLab CI", "GitHub Actions", "CI/CD"],
 	},
 	{
+		id: "do-secrets",
+		label: "Secrets Management",
+		labelZh: "機密管理",
+		domainId: "devops",
+		skills: ["Vault", "External Secrets Operator", "Gitleaks"],
+	},
+	{
 		id: "do-obs",
 		label: "Observability",
 		labelZh: "監控",
 		domainId: "devops",
-		skills: ["PM2", "Prometheus", "Sentry", "EFK", "Grafana"],
+		skills: ["PM2", "Prometheus", "Sentry", "EFK", "Grafana", "OpenTelemetry"],
 	},
 	{
 		id: "do-tooling",
@@ -590,7 +599,7 @@ export const categoryConfigs: CategoryConfig[] = [
 		label: "Testing",
 		labelZh: "測試",
 		domainId: "tools",
-		skills: ["Playwright", "Jest", "PHPUnit"],
+		skills: ["Playwright", "Jest", "PHPUnit", "Vitest"],
 	},
 	{
 		id: "tl-auto",
@@ -666,7 +675,7 @@ export const categoryConfigs: CategoryConfig[] = [
 		label: "Analytics & Collaboration",
 		labelZh: "分析與協作",
 		domainId: "tools",
-		skills: ["Matomo", "Web Analytics", "Microsoft Teams", "Trello"],
+		skills: ["Matomo", "Web Analytics", "Microsoft Teams", "Trello", "Redmine"],
 	},
 
 	// ── Other ──

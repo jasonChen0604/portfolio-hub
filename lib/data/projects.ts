@@ -58,10 +58,16 @@ import p_9b04ebd5911b_en from "@/tech-profile/projects/9b04ebd5911b.en.json";
 import p_9b04ebd5911b_zh from "@/tech-profile/projects/9b04ebd5911b.zh.json";
 import p_9b86667b0031_en from "@/tech-profile/projects/9b86667b0031.en.json";
 import p_9b86667b0031_zh from "@/tech-profile/projects/9b86667b0031.zh.json";
+import p_9d52a219f993_en from "@/tech-profile/projects/9d52a219f993.en.json";
+import p_9d52a219f993_zh from "@/tech-profile/projects/9d52a219f993.zh.json";
 import p_9f82705b2c0a_en from "@/tech-profile/projects/9f82705b2c0a.en.json";
 import p_9f82705b2c0a_zh from "@/tech-profile/projects/9f82705b2c0a.zh.json";
+import p_04b79502d3c5_en from "@/tech-profile/projects/04b79502d3c5.en.json";
+import p_04b79502d3c5_zh from "@/tech-profile/projects/04b79502d3c5.zh.json";
 import p_05ea24c5d763_en from "@/tech-profile/projects/05ea24c5d763.en.json";
 import p_05ea24c5d763_zh from "@/tech-profile/projects/05ea24c5d763.zh.json";
+import p_08c2afdb9dc8_en from "@/tech-profile/projects/08c2afdb9dc8.en.json";
+import p_08c2afdb9dc8_zh from "@/tech-profile/projects/08c2afdb9dc8.zh.json";
 import p_08ff671182ff_en from "@/tech-profile/projects/08ff671182ff.en.json";
 import p_08ff671182ff_zh from "@/tech-profile/projects/08ff671182ff.zh.json";
 import p_10ed6eb1fe62_en from "@/tech-profile/projects/10ed6eb1fe62.en.json";
@@ -70,6 +76,8 @@ import p_17ca79a35ac6_en from "@/tech-profile/projects/17ca79a35ac6.en.json";
 import p_17ca79a35ac6_zh from "@/tech-profile/projects/17ca79a35ac6.zh.json";
 import p_20c16d442a6f_en from "@/tech-profile/projects/20c16d442a6f.en.json";
 import p_20c16d442a6f_zh from "@/tech-profile/projects/20c16d442a6f.zh.json";
+import p_30c6a2482ae7_en from "@/tech-profile/projects/30c6a2482ae7.en.json";
+import p_30c6a2482ae7_zh from "@/tech-profile/projects/30c6a2482ae7.zh.json";
 import p_31edef554563_en from "@/tech-profile/projects/31edef554563.en.json";
 import p_31edef554563_zh from "@/tech-profile/projects/31edef554563.zh.json";
 import p_42e3a2be9b82_en from "@/tech-profile/projects/42e3a2be9b82.en.json";
@@ -120,6 +128,8 @@ import p_283ecb39c82a_en from "@/tech-profile/projects/283ecb39c82a.en.json";
 import p_283ecb39c82a_zh from "@/tech-profile/projects/283ecb39c82a.zh.json";
 import p_285e7e4740ad_en from "@/tech-profile/projects/285e7e4740ad.en.json";
 import p_285e7e4740ad_zh from "@/tech-profile/projects/285e7e4740ad.zh.json";
+import p_338d8b05fd85_en from "@/tech-profile/projects/338d8b05fd85.en.json";
+import p_338d8b05fd85_zh from "@/tech-profile/projects/338d8b05fd85.zh.json";
 import p_530b5f646857_en from "@/tech-profile/projects/530b5f646857.en.json";
 import p_530b5f646857_zh from "@/tech-profile/projects/530b5f646857.zh.json";
 import p_622a22b77a99_en from "@/tech-profile/projects/622a22b77a99.en.json";
@@ -154,8 +164,12 @@ import p_9279aedac1d5_en from "@/tech-profile/projects/9279aedac1d5.en.json";
 import p_9279aedac1d5_zh from "@/tech-profile/projects/9279aedac1d5.zh.json";
 import p_10243decd6e1_en from "@/tech-profile/projects/10243decd6e1.en.json";
 import p_10243decd6e1_zh from "@/tech-profile/projects/10243decd6e1.zh.json";
+import p_43998ff56519_en from "@/tech-profile/projects/43998ff56519.en.json";
+import p_43998ff56519_zh from "@/tech-profile/projects/43998ff56519.zh.json";
 import p_54968ec0ec32_en from "@/tech-profile/projects/54968ec0ec32.en.json";
 import p_54968ec0ec32_zh from "@/tech-profile/projects/54968ec0ec32.zh.json";
+import p_65893a3f4bbb_en from "@/tech-profile/projects/65893a3f4bbb.en.json";
+import p_65893a3f4bbb_zh from "@/tech-profile/projects/65893a3f4bbb.zh.json";
 import p_82282d0610c1_en from "@/tech-profile/projects/82282d0610c1.en.json";
 import p_82282d0610c1_zh from "@/tech-profile/projects/82282d0610c1.zh.json";
 import p_87669b5848a8_en from "@/tech-profile/projects/87669b5848a8.en.json";
@@ -226,6 +240,8 @@ import p_c692f982aa4d_en from "@/tech-profile/projects/c692f982aa4d.en.json";
 import p_c692f982aa4d_zh from "@/tech-profile/projects/c692f982aa4d.zh.json";
 import p_c2102c33eb85_en from "@/tech-profile/projects/c2102c33eb85.en.json";
 import p_c2102c33eb85_zh from "@/tech-profile/projects/c2102c33eb85.zh.json";
+import p_d5fc2dad1949_en from "@/tech-profile/projects/d5fc2dad1949.en.json";
+import p_d5fc2dad1949_zh from "@/tech-profile/projects/d5fc2dad1949.zh.json";
 import p_d9228b405c0c_en from "@/tech-profile/projects/d9228b405c0c.en.json";
 import p_d9228b405c0c_zh from "@/tech-profile/projects/d9228b405c0c.zh.json";
 import p_d5447439658a_en from "@/tech-profile/projects/d5447439658a.en.json";
@@ -252,6 +268,8 @@ import p_ea3f2c381cdb_en from "@/tech-profile/projects/ea3f2c381cdb.en.json";
 import p_ea3f2c381cdb_zh from "@/tech-profile/projects/ea3f2c381cdb.zh.json";
 import p_eb38c4f952ed_en from "@/tech-profile/projects/eb38c4f952ed.en.json";
 import p_eb38c4f952ed_zh from "@/tech-profile/projects/eb38c4f952ed.zh.json";
+import p_eb5559a0d921_en from "@/tech-profile/projects/eb5559a0d921.en.json";
+import p_eb5559a0d921_zh from "@/tech-profile/projects/eb5559a0d921.zh.json";
 import p_ec13fab53767_en from "@/tech-profile/projects/ec13fab53767.en.json";
 import p_ec13fab53767_zh from "@/tech-profile/projects/ec13fab53767.zh.json";
 import p_ee94376e243d_en from "@/tech-profile/projects/ee94376e243d.en.json";
@@ -264,8 +282,12 @@ import p_f2c2871c673c_en from "@/tech-profile/projects/f2c2871c673c.en.json";
 import p_f2c2871c673c_zh from "@/tech-profile/projects/f2c2871c673c.zh.json";
 import p_f2d5ab03432b_en from "@/tech-profile/projects/f2d5ab03432b.en.json";
 import p_f2d5ab03432b_zh from "@/tech-profile/projects/f2d5ab03432b.zh.json";
+import p_f3deab147d5d_en from "@/tech-profile/projects/f3deab147d5d.en.json";
+import p_f3deab147d5d_zh from "@/tech-profile/projects/f3deab147d5d.zh.json";
 import p_f5e84d24ea87_en from "@/tech-profile/projects/f5e84d24ea87.en.json";
 import p_f5e84d24ea87_zh from "@/tech-profile/projects/f5e84d24ea87.zh.json";
+import p_f8a517352efd_en from "@/tech-profile/projects/f8a517352efd.en.json";
+import p_f8a517352efd_zh from "@/tech-profile/projects/f8a517352efd.zh.json";
 import p_f40efd67d15b_en from "@/tech-profile/projects/f40efd67d15b.en.json";
 import p_f40efd67d15b_zh from "@/tech-profile/projects/f40efd67d15b.zh.json";
 import p_f2848cffa5af_en from "@/tech-profile/projects/f2848cffa5af.en.json";
@@ -287,6 +309,17 @@ import p_ff2b864c0cde_zh from "@/tech-profile/projects/ff2b864c0cde.zh.json";
 import type { Project } from "./types";
 
 export const projectsEn: Record<string, Project> = {
+	"04b79502d3c5": p_04b79502d3c5_en as Project,
+	f3deab147d5d: p_f3deab147d5d_en as Project,
+	"43998ff56519": p_43998ff56519_en as Project,
+	"65893a3f4bbb": p_65893a3f4bbb_en as Project,
+	eb5559a0d921: p_eb5559a0d921_en as Project,
+	"338d8b05fd85": p_338d8b05fd85_en as Project,
+	d5fc2dad1949: p_d5fc2dad1949_en as Project,
+	"9d52a219f993": p_9d52a219f993_en as Project,
+	"08c2afdb9dc8": p_08c2afdb9dc8_en as Project,
+	"30c6a2482ae7": p_30c6a2482ae7_en as Project,
+	f8a517352efd: p_f8a517352efd_en as Project,
 	"0158bb00f5fa": p_0158bb00f5fa_en as Project,
 	"0257b082ce4a": p_0257b082ce4a_en as Project,
 	"026ebf3879da": p_026ebf3879da_en as Project,
@@ -433,6 +466,17 @@ export const projectsEn: Record<string, Project> = {
 };
 
 export const projectsZh: Record<string, Project> = {
+	"04b79502d3c5": p_04b79502d3c5_zh as Project,
+	f3deab147d5d: p_f3deab147d5d_zh as Project,
+	"43998ff56519": p_43998ff56519_zh as Project,
+	"65893a3f4bbb": p_65893a3f4bbb_zh as Project,
+	eb5559a0d921: p_eb5559a0d921_zh as Project,
+	"338d8b05fd85": p_338d8b05fd85_zh as Project,
+	d5fc2dad1949: p_d5fc2dad1949_zh as Project,
+	"9d52a219f993": p_9d52a219f993_zh as Project,
+	"08c2afdb9dc8": p_08c2afdb9dc8_zh as Project,
+	"30c6a2482ae7": p_30c6a2482ae7_zh as Project,
+	f8a517352efd: p_f8a517352efd_zh as Project,
 	"0158bb00f5fa": p_0158bb00f5fa_zh as Project,
 	"0257b082ce4a": p_0257b082ce4a_zh as Project,
 	"026ebf3879da": p_026ebf3879da_zh as Project,
