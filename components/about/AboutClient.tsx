@@ -28,7 +28,10 @@ const t = {
 		sec2: "Data Format",
 		sec2body: "A flat set of bilingual JSON files under tech-profile/:",
 		sec2items: [
-			{ file: "meta-{en|zh}.json", desc: "profile summary, years, project count" },
+			{
+				file: "meta-{en|zh}.json",
+				desc: "profile summary, years, project count",
+			},
 			{
 				file: "domains-{en|zh}.json",
 				desc: "skill domains with proficiency levels",

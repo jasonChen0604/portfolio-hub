@@ -5,7 +5,7 @@ import { domainData } from "@/lib/data/loaders";
 export const metadata: Metadata = {
 	title: "Skills",
 	description:
-		"9 technical domains spanning Frontend, Backend, AI/LLM, DevOps, Mobile, and more — with 1,976+ unique technology tags across 124 projects.",
+		"Technical domains spanning Frontend, Backend, AI/LLM, DevOps, Mobile, and more — including RAG and on-prem LLM work — across 150+ projects.",
 };
 
 export default function SkillsPage() {

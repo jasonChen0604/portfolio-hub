@@ -13,11 +13,11 @@ const t = {
 	en: {
 		title: "Products & Experience",
 		subtitle:
-			"23 product groups shipped across enterprise, healthcare, e-commerce, and fintech",
+			"25 product groups shipped across enterprise, healthcare, e-commerce, and fintech",
 	},
 	zh: {
 		title: "產品與工作經歷",
-		subtitle: "橫跨企業、醫療、電商與金融科技的 23 個產品群組",
+		subtitle: "橫跨企業、醫療、電商與金融科技的 25 個產品群組",
 	},
 };
 
