@@ -479,7 +479,20 @@ export const categoryConfigs: CategoryConfig[] = [
 		label: "Models",
 		labelZh: "模型",
 		domainId: "ai_llm",
-		skills: ["OpenAI", "Azure OpenAI"],
+		skills: ["OpenAI", "Azure OpenAI", "On-Prem LLM"],
+	},
+	{
+		id: "ai-rag",
+		label: "Retrieval / RAG",
+		labelZh: "檢索 / RAG",
+		domainId: "ai_llm",
+		skills: [
+			"RAG",
+			"Reranking",
+			"Hybrid Search",
+			"Embeddings",
+			"LLM Evaluation",
+		],
 	},
 	{
 		id: "ai-vector",
