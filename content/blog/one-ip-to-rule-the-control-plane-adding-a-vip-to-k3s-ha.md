@@ -7,12 +7,12 @@ publishedAt: "2026-08-17"
 excerpt: "k3s Series 10 — The control plane finally had no single point of failure. My kubectl config still pointed at one. Three servers, one address that doesn’t care..."
 tags: ["Kubernetes", "K3s", "High Availability", "DevOps", "Networking"]
 sourceUrl: "https://jason-chen-0604.medium.com/one-ip-to-rule-the-control-plane-adding-a-vip-to-k3s-ha-9125d39aca9b"
-coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*xkHC91PqAu6zwC2weVhYYA.png"
+coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*wdi-EehmSInKLjQAZzAMtw.png"
 ---
 
 *k3s Series #10 — The control plane finally had no single point of failure. My kubectl config still pointed at one.*
 
-![](https://miro.medium.com/v2/resize:fit:1400/1*xkHC91PqAu6zwC2weVhYYA.png)
+![](https://miro.medium.com/v2/resize:fit:1400/1*wdi-EehmSInKLjQAZzAMtw.png)
 
 *Three servers, one address that doesn’t care which one is actually in charge*
 

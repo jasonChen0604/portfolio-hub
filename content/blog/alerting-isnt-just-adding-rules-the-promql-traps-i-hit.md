@@ -7,12 +7,12 @@ publishedAt: "2026-08-17"
 excerpt: "k3s Series 9 — A PromQL query reads like a sentence. It doesn’t behave like one. Every rule here looked right on the first read. Most of them weren’t. This is..."
 tags: ["Kubernetes", "K3s", "Prometheus", "Promql", "Grafana"]
 sourceUrl: "https://jason-chen-0604.medium.com/alerting-isnt-just-adding-rules-the-promql-traps-i-hit-2c152f800a4f"
-coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*iKPp0KIKnPMaSEiTe6FT4Q.png"
+coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*yEIeztWf5B6jnjt5Kmeiig.png"
 ---
 
 *k3s Series #9 — A PromQL query reads like a sentence. It doesn’t behave like one.*
 
-![](https://miro.medium.com/v2/resize:fit:1400/1*iKPp0KIKnPMaSEiTe6FT4Q.png)
+![](https://miro.medium.com/v2/resize:fit:1400/1*yEIeztWf5B6jnjt5Kmeiig.png)
 
 *Every rule here looked right on the first read. Most of them weren’t.*
 

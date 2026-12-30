@@ -7,12 +7,12 @@ publishedAt: "2026-08-18"
 excerpt: "k3s Series 12–3 servers, verified quorum, a VIP, audited N-1 capacity. None of it matters if the disk underneath etcd can’t keep up. Every fix in this series..."
 tags: ["Kubernetes", "K3s", "Etcd", "High Availability", "Performance"]
 sourceUrl: "https://jason-chen-0604.medium.com/your-k3s-ha-might-be-fake-how-a-traditional-hdd-quietly-undermines-etcd-7ad25d4771b9"
-coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*LrLo9pVNqwx3RUiJjXe9mw.png"
+coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*WIkZ1NcKFQvE3MdprE3Lww.png"
 ---
 
 *k3s Series #12–3 servers, verified quorum, a VIP, audited N-1 capacity. None of it matters if the disk underneath etcd can’t keep up.*
 
-![](https://miro.medium.com/v2/resize:fit:1400/1*LrLo9pVNqwx3RUiJjXe9mw.png)
+![](https://miro.medium.com/v2/resize:fit:1400/1*WIkZ1NcKFQvE3MdprE3Lww.png)
 
 *Every fix in this series so far assumed the disk was fine. It wasn’t, and nothing had checked.*
 

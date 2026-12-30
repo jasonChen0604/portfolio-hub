@@ -7,12 +7,12 @@ publishedAt: "2026-08-15"
 excerpt: "k3s Series 8 — HA and backups don’t matter if you’re the last to know something’s wrong. This is the plumbing that closes that gap. The metrics were always..."
 tags: ["Kubernetes", "K3s", "Prometheus", "Grafana", "DevOps"]
 sourceUrl: "https://jason-chen-0604.medium.com/prometheus-external-grafana-wiring-up-monitoring-for-production-0f821ef6a9f2"
-coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*65ZTXtpyj89dXJVgKK7_XQ.png"
+coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*Ol4I7heZpM3bw_ZCXRoY3A.png"
 ---
 
 *k3s Series #8 — HA and backups don’t matter if you’re the last to know something’s wrong. This is the plumbing that closes that gap.*
 
-![](https://miro.medium.com/v2/resize:fit:1400/1*65ZTXtpyj89dXJVgKK7_XQ.png)
+![](https://miro.medium.com/v2/resize:fit:1400/1*Ol4I7heZpM3bw_ZCXRoY3A.png)
 
 *The metrics were always there. Nothing was collecting them.*
 

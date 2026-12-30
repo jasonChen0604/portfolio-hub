@@ -7,12 +7,12 @@ publishedAt: "2026-08-09"
 excerpt: "k3s Series 3 — Kubernetes won’t let you shrink a PVC. Once you understand why, the same trick fixes two completely different problems. You can’t resize a PVC..."
 tags: ["Kubernetes", "K3s", "Longhorn", "DevOps", "Storage"]
 sourceUrl: "https://jason-chen-0604.medium.com/longhorn-pvc-operations-shrinking-and-growing-storage-without-losing-data-f1ce11ef737d"
-coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*F7by0P5becmEgEJMwC1J-A.png"
+coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*d8NqruixhRf2oBh3EJnFVg.png"
 ---
 
 k3s Series #3 — Kubernetes won’t let you shrink a PVC. Once you understand why, the same trick fixes two completely different problems.
 
-![](https://miro.medium.com/v2/resize:fit:1400/1*F7by0P5becmEgEJMwC1J-A.png)
+![](https://miro.medium.com/v2/resize:fit:1400/1*d8NqruixhRf2oBh3EJnFVg.png)
 
 *You can’t resize a PVC down. You can only rebuild it — carefully.*
 

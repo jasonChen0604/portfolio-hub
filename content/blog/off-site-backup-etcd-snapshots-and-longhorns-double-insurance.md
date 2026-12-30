@@ -7,12 +7,12 @@ publishedAt: "2026-08-13"
 excerpt: "k3s Series 6 — HA answers “what if one machine dies.” This post is about the question HA can’t answer: what if all three die at once? The cluster’s brain and..."
 tags: ["Kubernetes", "K3s", "Longhorn", "Backup", "DevOps"]
 sourceUrl: "https://jason-chen-0604.medium.com/off-site-backup-etcd-snapshots-and-longhorns-double-insurance-026636f46254"
-coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*sYWrMl3iCG9YgIczmLsUdQ.png"
+coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*PgWpipIDR-_272Cp1cC3ew.png"
 ---
 
 *k3s Series #6 — HA answers “what if one machine dies.” This post is about the question HA can’t answer: what if all three die at once?*
 
-![](https://miro.medium.com/v2/resize:fit:1400/1*sYWrMl3iCG9YgIczmLsUdQ.png)
+![](https://miro.medium.com/v2/resize:fit:1400/1*PgWpipIDR-_272Cp1cC3ew.png)
 
 **The cluster’s brain and its data are two different things — losing either one needs its own insurance**
 

@@ -7,12 +7,12 @@ publishedAt: "2026-08-15"
 excerpt: "k3s Series 7 — A backup you’ve never restored from isn’t a backup. It’s a hypothesis. Three empty machines, two backup files, and a procedure I need to..."
 tags: ["Kubernetes", "K3s", "Disaster Recovery", "Etcd", "Longhorn"]
 sourceUrl: "https://jason-chen-0604.medium.com/assume-all-3-machines-die-a-full-disaster-recovery-drill-3023fd2e7f93"
-coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*Q5P_Hjm9aYviK4u--bNdAg.png"
+coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*WQ3GpBYn430-CyxdMJkKrQ.png"
 ---
 
 *k3s Series #7 — A backup you’ve never restored from isn’t a backup. It’s a hypothesis.*
 
-![](https://miro.medium.com/v2/resize:fit:1400/1*Q5P_Hjm9aYviK4u--bNdAg.png)
+![](https://miro.medium.com/v2/resize:fit:1400/1*WQ3GpBYn430-CyxdMJkKrQ.png)
 
 *Three empty machines, two backup files, and a procedure I need to actually run someday*
 

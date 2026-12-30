@@ -7,12 +7,12 @@ publishedAt: "2026-08-18"
 excerpt: "k3s Series 11 — I had 3 servers, replicated storage, a VIP, and no idea whether any of it would actually survive losing a node under real load. So I did the..."
 tags: ["Kubernetes", "K3s", "High Availability", "Longhorn", "DevOps"]
 sourceUrl: "https://jason-chen-0604.medium.com/multiple-nodes-isnt-the-same-as-highly-available-a-full-ha-audit-09c8261591e7"
-coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*23usPKWsJW2SXFfSlKFlyQ.png"
+coverImageUrl: "https://miro.medium.com/v2/resize:fit:1400/1*4xZe-4lx-1QVCToh157tiw.png"
 ---
 
 *k3s Series #11 — I had 3 servers, replicated storage, a VIP, and no idea whether any of it would actually survive losing a node under real load. So I did the math.*
 
-![](https://miro.medium.com/v2/resize:fit:1400/1*23usPKWsJW2SXFfSlKFlyQ.png)
+![](https://miro.medium.com/v2/resize:fit:1400/1*4xZe-4lx-1QVCToh157tiw.png)
 
 *Three nodes running fine together tells you nothing about what happens when one leaves*
 
