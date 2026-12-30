@@ -29,22 +29,27 @@
 		"@emotion/react": "^11.14.0",
 		"@emotion/styled": "^11.14.1",
 		"@mui/joy": "5.0.0-beta.52",
-		"@mui/material-nextjs": "^9.3.0",
-		"firebase": "^12.15.0",
-		"framer-motion": "^12.41.0",
+		"@mui/material-nextjs": "^9.6.0",
+		"firebase": "^12.19.0",
+		"framer-motion": "^12.43.0",
 		"gray-matter": "^4.0.3",
-		"marked": "^18.0.10",
-		"next": "^16.4.6",
-		"react": "^19.2.7",
-		"react-dom": "^19.2.7",
-		"react-force-graph-3d": "^1.29.1"
+		"marked": "^18.4.5",
+		"next": "^16.5.3",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-force-graph-3d": "^1.30.0"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.0",
-		"@types/node": "^25.9.3",
-		"@types/react": "^19.2.17",
-		"@types/react-dom": "^19.2.3",
+		"@types/node": "^25.9.13",
+		"@types/react": "^19.3.4",
+		"@types/react-dom": "^19.3.0",
 		"@types/three": "^0.184.1",
 		"typescript": "^6.0.3"
+	},
+	"pnpm": {
+		"overrides": {
+			"@grpc/grpc-js": "^1.14.7"
+		}
 	}
 }
