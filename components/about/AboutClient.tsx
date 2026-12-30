@@ -7,7 +7,7 @@ import { PageHeader, PageSection } from "@/components/layout/PageSection";
 import { useLang } from "@/lib/i18n/context";
 
 const techStack = [
-	"Next.js 15",
+	"Next.js 16",
 	"TypeScript",
 	"Joy UI (MUI)",
 	"Firebase Hosting",
@@ -23,33 +23,33 @@ const t = {
 
 		sec1: "Data Collection",
 		sec1body:
-			"All project data originates from CLAUDE.md files that live inside each of 115+ local project repositories. A custom Claude Code skill (/generate-tech-profile) reads each CLAUDE.md, extracts structured metadata, and outputs bilingual JSON files under tech-profile/. The scan is triggered manually via /scan-projects, which walks ~/project/ and appends new entries to a master projects-list.md index.",
+			"All project data starts from the CLAUDE.md file inside each of 150+ local project repositories. Two custom Claude Code skills keep it current: /sync-projects scans the local project folders, updates a master projects-list.md index, and flags CLAUDE.md files that have fallen behind their code; /generate-tech-profile-json then extracts the metadata, cross-checks it against each project's production branch so no skill is missed, and writes bilingual JSON files under tech-profile/.",
 
 		sec2: "Data Format",
 		sec2body: "A flat set of bilingual JSON files under tech-profile/:",
 		sec2items: [
-			{ file: "meta.json", desc: "profile summary, years, project count" },
+			{ file: "meta-{en|zh}.json", desc: "profile summary, years, project count" },
 			{
 				file: "domains-{en|zh}.json",
-				desc: "9 skill domains with proficiency levels",
+				desc: "skill domains with proficiency levels",
 			},
 			{
 				file: "product-groups-{en|zh}.json",
-				desc: "23 product groups with project roles",
+				desc: "product groups with project roles",
 			},
 			{
-				file: "projects/{ID}.json",
+				file: "projects/{ID}.{en|zh}.json",
 				desc: "per-project tags, category, status",
 			},
 			{
 				file: "tag-index-{en|zh}.json",
-				desc: "1,976+ unique technology tags",
+				desc: "index of every technology tag",
 			},
 		],
 
 		sec3: "Presentation",
 		sec3body:
-			"Next.js 15 static export deployed to Firebase Hosting. All data loads via static JSON at build time — no server or database. Dark/light mode via Joy UI, language via localStorage.",
+			"Next.js 16 static export deployed to Firebase Hosting. All data loads via static JSON at build time — no server or database. Dark/light mode via Joy UI, language via localStorage.",
 
 		sec4: "Tech Stack",
 		sec4body: "The tools behind this site.",
@@ -64,21 +64,21 @@ const t = {
 
 		sec1: "資料收集方式",
 		sec1body:
-			"所有專案資料來源於每個本地專案目錄中的 CLAUDE.md 檔案（共 115+ 個）。透過自訂的 Claude Code Skill（/generate-tech-profile），系統會讀取每個 CLAUDE.md 並萃取結構化後設資料，輸出至 tech-profile/ 目錄下的雙語 JSON 檔案。掃描流程由 /scan-projects 手動觸發，遍歷 ~/project/ 目錄並將新項目追加至主索引 projects-list.md。",
+			"所有專案資料都來自 150+ 個本地專案中的 CLAUDE.md。兩個自訂的 Claude Code Skill 負責維護：/sync-projects 掃描本地專案目錄、更新主索引 projects-list.md，並標出內容已落後程式碼的 CLAUDE.md；/generate-tech-profile-json 接著萃取後設資料，比對各專案正式分支的程式碼以免遺漏技能，再輸出雙語 JSON 至 tech-profile/。",
 
 		sec2: "資料格式",
 		sec2body: "tech-profile/ 目錄下的一組扁平化雙語 JSON 檔案：",
 		sec2items: [
-			{ file: "meta.json", desc: "個人簡介、年資、專案總數" },
-			{ file: "domains-{en|zh}.json", desc: "9 個技術領域與精通程度" },
-			{ file: "product-groups-{en|zh}.json", desc: "23 個產品群組與角色" },
-			{ file: "projects/{ID}.json", desc: "各專案標籤、類型、狀態" },
-			{ file: "tag-index-{en|zh}.json", desc: "1,976+ 個技術標籤索引" },
+			{ file: "meta-{en|zh}.json", desc: "個人簡介、年資、專案總數" },
+			{ file: "domains-{en|zh}.json", desc: "技術領域與精通程度" },
+			{ file: "product-groups-{en|zh}.json", desc: "產品群組與角色" },
+			{ file: "projects/{ID}.{en|zh}.json", desc: "各專案標籤、類型、狀態" },
+			{ file: "tag-index-{en|zh}.json", desc: "所有技術標籤索引" },
 		],
 
 		sec3: "呈現方式",
 		sec3body:
-			"Next.js 15 靜態輸出並部署至 Firebase Hosting。所有資料在建置時透過靜態 JSON 載入，無需伺服器或資料庫。深淺色模式由 Joy UI 處理，語言偏好存於 localStorage。",
+			"Next.js 16 靜態輸出並部署至 Firebase Hosting。所有資料在建置時透過靜態 JSON 載入，無需伺服器或資料庫。深淺色模式由 Joy UI 處理，語言偏好存於 localStorage。",
 
 		sec4: "技術棧",
 		sec4body: "此網站背後使用的工具。",

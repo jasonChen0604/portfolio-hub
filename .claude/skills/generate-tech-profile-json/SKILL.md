@@ -1,17 +1,17 @@
 ---
 name: generate-tech-profile-json
-description: Generate structured JSON tech profile files from all latest-version CLAUDE.md files. Outputs a split-file directory tech-profile/ (not monolithic JSON) for efficient incremental updates. Triggers when the user says "generate tech profile json", "build json profile", "export json profile", "生成 JSON 技術檔案", "產出 JSON 技術樹", or "建立 JSON 技術報告".
+description: Generate structured JSON tech profile files from all latest-version CLAUDE.md files, cross-checked against the code on each production branch. Outputs a split-file directory tech-profile/ (not monolithic JSON) for efficient incremental updates. Triggers when the user says "generate tech profile json", "generate tech profile", "build tech profile", "generate skill tree", "build json profile", "export json profile", "生成 JSON 技術檔案", "產出 JSON 技術樹", "產出個人技術樹", or "建立 JSON 技術報告".
 ---
 
 # Generate Tech Profile JSON Skill
 
 ## Goal
-Read all CLAUDE.md files from projects with the latest `skill_version`, extract structured frontmatter data, then generate a **`tech-profile/` split-file directory** (schema version 2.0).
+Read all CLAUDE.md files from projects with the latest `skill_version`, extract structured frontmatter data, cross-check it against the code (Step 3a), then generate a **`tech-profile/` split-file directory** (schema version 2.0).
 
 **Output layout:**
 ```
 tech-profile/
-├── meta.json                  # meta + profile + linkedin + id_map
+├── meta-en.json / meta-zh.json  # meta + profile + linkedin
 ├── domains-en.json / domains-zh.json
 ├── tag-index-en.json / tag-index-zh.json
 ├── product-groups-en.json / product-groups-zh.json
@@ -23,13 +23,13 @@ tech-profile/
 **Why split?** Each file is 1–15KB. Incremental runs only rewrite changed project files + rebuild the 6 index files. Token cost scales with changed projects, not total project count.
 
 **Incremental update logic:**
-1. Load existing `tech-profile/meta.json` → get `id_map` and `source_version`
+1. Load existing `tech-profile/meta-en.json` → get `source_version` and `generated_at`
 2. Load all `tech-profile/projects/*.en.json` → build in-memory cache
-3. For each project: compute hash, compare cached `skill_version`
+3. For each project: compute hash. It is unchanged only if `source_version` is still the latest **and** its production branch has no commits since `generated_at`
    - Unchanged → skip (reuse cached file, zero token cost)
-   - New or changed → read CLAUDE.md, write `<hash>.en.json` + `<hash>.zh.json`
+   - New or changed → read CLAUDE.md, run Step 3a, write `<hash>.en.json` + `<hash>.zh.json`
 4. Always rebuild index files (domains, tag-index, product-groups) from all project files
-5. Write `meta.json` with updated totals
+5. Write `meta-en.json` / `meta-zh.json` with updated totals
 
 On first run (no existing `tech-profile/`), process all projects.
 
@@ -55,7 +55,7 @@ Both files conform to this schema:
     "email": "jason.chen.develop@gmail.com",
     "summary": "<paragraph>",                 // EN paragraph / ZH 繁體段落 (3–5 sentences, synthesized from all 技術亮點)
     "highlights": ["<bullet>", "..."],        // 5–6 short bullets rendered as the homepage hero's bulleted list — see Step 7b, NEVER drop/regenerate-away this field
-    "key_skills": ["<tag>", "..."],           // 5 short skill-tag chips rendered under the hero bullets — see Step 7b
+    "key_skills": ["<tag>", "..."],           // 5-6 short skill-tag chips rendered under the hero bullets — see Step 7b
     "linkedin_about": "<paragraph>",          // LinkedIn-ready About section (EN) / ZH: LinkedIn「關於」欄位 (ZH)
     "years_of_experience": 8,                 // derived from oldest project last_commit
     "total_projects": 95
@@ -142,8 +142,8 @@ Both files conform to this schema:
 ## Execution Steps
 
 ### Step 1: Get the latest version
-Run the `/get-latest-version` skill.
-- If `none`, abort and tell the user to run `/batch-init-claude-md` first.
+Take the highest value in the "Version" column of `projects-list.md`, compared numerically (`2.10` > `2.9`), ignoring `—`, `-` and blanks.
+- If there is none, abort and tell the user to run `/sync-projects` first.
 
 ### Step 2: Filter projects
 Read `projects-list.md`, filter rows where:
@@ -158,8 +158,22 @@ For each project, read `<path>/CLAUDE.md` and extract:
 - `project_name`, `category`, `status`, `tags` (array), `one_line_description`
 - `core_tech`, `database`, `deployment`, `featured`
 - Also extract `技術亮點` bullet text from `## 📋 Portfolio Summary` section body
-- Also record `path` — the project's absolute path (used for grouping in Step 3b)
+- Also record `path` — the project's absolute path (used for grouping in Step 3c)
 
+### Step 3a: Cross-check against the code
+CLAUDE.md goes stale, and a skill missing from it never reaches the site (a full RAG pipeline with reranking was missed this way). For every new or changed project:
+
+1. `git fetch`, then read the production branch (`origin/prd`, else `origin/main` or `origin/master`), not the working tree: local checkouts are often behind.
+2. Compare the dependency files (`package.json`, `requirements.txt`, `composer.json`, ...) with `tags`.
+3. Search source and config for techniques that no package name reveals:
+   `git grep -niE 'rerank|embedding|rag|hybrid|bm25|tsvector|hnsw|vllm|ollama|qwen|bge-|langfuse|mcp|opentelemetry|vault' origin/prd -- src docs prisma`
+4. Read the subjects of commits made since CLAUDE.md last changed, to catch new modules.
+
+A lockfile hit, a comment or a plan document is not evidence: the feature must be implemented in code. Check `git log --format=%an` on that path, and leave out work the user did not do. Describe a feature as live only when something shows that it is; otherwise write "built".
+
+**List the additions and let the user confirm them before writing.** Tell them which CLAUDE.md files are stale (`/sync-projects` refreshes them).
+
+### Step 3b: Derive display names
 After extracting fields, **derive a `display_name`** for each project:
 
 #### Privacy-Safe Display Name Rules
@@ -200,7 +214,7 @@ Examples:
 | `acme_clinic_server` | Acme Clinic — Backend | Medical Clinic Appointment System — Backend |
 | `gitlab-ci-template` | — | GitLab CI/CD Template Library |
 
-### Step 3b: Group projects by product
+### Step 3c: Group projects by product
 After deriving display names, group projects belonging to the same product/system:
 
 **Grouping logic (apply both; either match triggers grouping):**
@@ -232,7 +246,7 @@ Add a `product_groups` top-level array to both JSON files (after `tag_index`):
 
 Individual projects still appear in the `projects[]` array — `product_groups` is additive.
 
-### Step 3c: Normalize tag synonyms
+### Step 3d: Normalize tag synonyms
 Raw `tags` pulled from CLAUDE.md frontmatter across 115+ projects frequently contain **the same technology written as different literal strings** — different casing (`Xdebug` vs `XDebug`), different separators/spacing (`Redux-Saga` vs `redux-saga` vs `Redux Saga`), abbreviations (`Ant` vs `Antd` vs `Ant Design`), or alternate product naming (`MUI` vs `Material UI`). Because every downstream consumer (`tag_index`, `domains[].skills[]`, `linkedin.skills_list`, and `lib/skills/hierarchyConfig.ts` on the site) matches tags by **exact string**, unnormalized variants silently fragment one skill into several small entries instead of one accurate one — undercounting `project_count` and cluttering the tag list.
 
 **Before Step 4**, rewrite every project's `tags` array in place, mapping each tag through the canonical table below (case-sensitive exact match on the raw tag string). If a tag isn't in the table, keep it as-is — this table only covers known synonym clusters, it is not exhaustive.
@@ -263,9 +277,20 @@ Raw `tags` pulled from CLAUDE.md frontmatter across 115+ projects frequently con
 This step does not touch version-suffixed variants (`Laravel 8` vs `Laravel`, `.NET 6` vs `.NET`, `React 19` vs `React`) — those are intentionally kept distinct in `tags`/`tag_index` since they carry real version information; Step 10.6 handles surfacing them on the skills page by grouping them under the base skill's category.
 
 ### Step 4: Build domain mapping
-Use the domain → tags mapping from the generate-tech-profile skill (same mapping table).
+Assign each tag to a domain. A tag may belong to several. Use best fit for tags not listed, and `other` when nothing fits.
 
-For each tag in any project, assign it to a domain. A tag may belong to multiple domains.
+| Domain id | Tags |
+|---|---|
+| `frontend` | React, Next.js, Vue.js, Nuxt 3, Vite, CSS Modules, MUI, Tailwind CSS, Redux, Redux-Saga, WebView, Static Site, Ant Design, HTML, CSS |
+| `backend` | Node.js, NestJS, Express, Laravel, FastAPI, Flask, Fastify, REST API, GraphQL, WebSocket, BullMQ, Prisma, TypeORM, Swagger, OpenAPI |
+| `ai_llm` | LangChain, LangGraph, OpenAI, On-Prem LLM, RAG, Reranking, Hybrid Search, Embeddings, LLM Evaluation, Weaviate, LangFuse, MCP, AI SDK, n8n, Claude Code |
+| `database` | PostgreSQL, MySQL, MongoDB, Redis, SQLite, Oracle, OCI8, pgvector, Prisma, TypeORM, SQL Server |
+| `devops` | Docker, Docker Compose, Docker Swarm, Nginx, GitLab CI, GitHub Actions, Kubernetes, Vault, Nginx Proxy Manager, Shell Script |
+| `mobile` | React Native, Expo, iOS, Android, Swift, WebView, Push Notification |
+| `tools` | Chrome Extension, Google Sheet, n8n, Swagger, OpenAPI, Claude Code, Bash, Automation |
+| `languages` | TypeScript, JavaScript, PHP, Python, Java, Swift, Ruby, Go, Rust, SQL, Bash |
+
+For `cloud`, see "Cloud domain tags" below; that list takes precedence.
 
 ### Step 5: Derive skill levels
 For each (domain, tag) pair, collect **every** project that has this tag — no sampling, no truncation. Then:
@@ -290,15 +315,15 @@ Synthesize from all `技術亮點` texts:
 These two fields drive the **homepage hero section** (`components/home/HeroSection.tsx`) — it renders `highlights` as a bulleted list and `key_skills` as a row of tag chips directly below `profile.name`, above the CTA buttons. Both must exist in every regenerated `meta-{en,zh}.json` — if this step is skipped, the hero silently falls back to nothing rendering (TypeScript requires the field) or a build error, and a manual homepage-copy pass (like the one that established this field) gets silently reverted next run.
 
 **`profile.highlights` — 5 to 6 bullets, one fact per bullet:**
-- Cover, in this rough order: (1) years of experience + breadth across domains + total project count, (2) core tech stack specialty + any AI/LLM tooling + mobile/other specialty work, (3) the single most distinctive personal/side project story (currently: solo-run k3s HA cluster, documented as a series), (4) a second distinctive story if one exists (currently: the live GitLab CVSS upgrade), (5) personal tooling built with Claude Code, (6) one concrete scale/impact number from client work (e.g. "used by 500+ engineers").
+- Cover, in this rough order: (1) years of experience + breadth across domains + total project count, (2) core tech stack specialty + a concrete scale number from client work (e.g. "500+ engineers") + mobile work, (3) AI/LLM work (currently: RAG on on-prem LLMs with reranking and evaluation), (4) the single most distinctive personal/side project story (currently: solo-run k3s HA cluster, documented as a series), (5) a second distinctive story if one exists (currently: the live GitLab CVSS upgrade), (6) personal tooling built with Claude Code.
 - **Source material**: synthesize from `profile.summary`, `linkedin_about`, AND any blog series in `content/blog/` (e.g. the k3s and GitLab series overviews) — these often contain sharper, more specific framing than the CLAUDE.md-derived summary alone. Prefer a concrete, distinctive detail (a number, a named technology, a specific incident) over a generic claim.
 - **Length: each bullet must fit on one line at the hero's rendered width** (roughly 90 characters for EN, ~45 characters for ZH, at the site's default viewport) — the hero is above-the-fold real estate shared with the CTA buttons; a bullet that wraps to 2–3 lines pushes the CTAs below the fold across all 6 bullets combined. When editing existing bullets, always re-render and screenshot the homepage (see `run` skill / Playwright) to confirm the CTA buttons (`View Products` / `Read the Blog` / `Contact`) are still visible without scrolling at ~1280×900.
 - Do not just re-paste sentences from `profile.summary` — that paragraph is prose meant to flow; a highlight bullet needs to stand alone and read as a punchy, self-contained claim.
 
-**`profile.key_skills` — exactly 5 short tags, not sentences:**
+**`profile.key_skills` — 5 or 6 short tags, not sentences:**
 - Format like `"Node.js / NestJS"`, `"Kubernetes (k3s)"` — a tech name or two related ones joined by `/`, never a phrase or clause.
-- Pick the 5 most representative technologies across the top domains by `project_count` (see `domains-{en,zh}.json`), prioritizing ones that also appear in `linkedin.skills_list`.
-- Identical list for EN and ZH files — these are proper nouns/product names, not translated.
+- Pick the most representative technologies across the top domains by `project_count` (see `domains-{en,zh}.json`), prioritizing ones that also appear in `linkedin.skills_list`.
+- Same entries in the same order in both files. Keep product names as-is; translate only generic words (`On-Prem LLM` → `地端 LLM`).
 
 ### Step 8: Build linkedin.skills_list
 Take all tags, sort by:
@@ -342,7 +367,7 @@ The `/skills` page does **not** render tags dynamically from `tech-profile/domai
 After Step 10, diff the full set of tags in `tech-profile/tag-index-en.json` against every tag listed in `categoryConfigs[].skills` and `languageSkills`. For every tag present in the tag index but missing from the config:
 - Decide whether it's a real, distinct skill worth surfacing (e.g. `Longhorn`, `etcd`, `Grafana`, `kube-vip`, `CloudNativePG`) or noise not worth a dedicated leaf node (one-off deployment details, generic terms like `HTML`/`JSON`/`Database`, or version-suffixed variants of an already-listed tag like `Laravel 8` vs `Laravel`).
 - For genuine missing skills: add to the most appropriate existing category under the correct `domainId` (e.g. new k3s/Longhorn ecosystem tags → `do-obs`/`do-container` under `devops`), or add a new category if none fits — do not force-fit unrelated tags into an existing category.
-- If a missing tag turns out to be a near-duplicate of an already-configured tag (different casing/spelling/spacing of the same technology) that Step 3c's synonym table didn't already catch, that's a gap in the table, not just in this file: add the pair to the **canonical synonym table in Step 3c** so the next run normalizes it at the source, and also add the current raw tag-index string alongside its canonical form in `categoryConfigs[].skills` here (since this run's `tag_index` was already generated before the table update takes effect). Version-suffixed variants (`Laravel 8`, `.NET 6`, `React 19`) are not near-duplicates — add the exact-string variant to the same category as the base skill instead.
+- If a missing tag turns out to be a near-duplicate of an already-configured tag (different casing/spelling/spacing of the same technology) that Step 3d's synonym table didn't already catch, that's a gap in the table, not just in this file: add the pair to the **canonical synonym table in Step 3d** so the next run normalizes it at the source, and also add the current raw tag-index string alongside its canonical form in `categoryConfigs[].skills` here (since this run's `tag_index` was already generated before the table update takes effect). Version-suffixed variants (`Laravel 8`, `.NET 6`, `React 19`) are not near-duplicates — add the exact-string variant to the same category as the base skill instead.
 - For deliberate omissions (noise), leave them out — this is a curation step, not an exhaustive dump. Use judgment; when unsure, prefer including a skill over silently dropping it, since dropping is what caused this gap in the first place.
 - Do not remove or restructure existing category entries; this step is additive only.
 

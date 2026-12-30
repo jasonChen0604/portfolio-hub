@@ -106,5 +106,4 @@ export interface ProfileMeta {
 		skills_list: string[];
 		experience_highlights: string[];
 	};
-	id_map: Record<string, string>;
 }
